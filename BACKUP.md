@@ -1,6 +1,6 @@
-# Research export through SEVEN
+# Research export through EARLY
 
-This update adds the receive-only pilot and equalization studies through SEVEN. It includes the instrument sources, comparison reports, test code and experimental decisions. The earlier GPS integration and laboratory documents remain historical records. The latest verified receiver status is in [the progress report](radio/mib_trace/PROGRESS-SEVEN.md).
+This update adds [LEAD](radio/mib_trace/LEAD_RESULTS.md) and [EARLY](radio/mib_trace/EARLY_RESULTS.md) to the receive-only studies. Both physical EARLY controls were rejected. The repository preserves the criteria and the reasons for rejection. Earlier milestones remain available in the [progress report](radio/mib_trace/PROGRESS-SEVEN.md).
 
 The public checks run without device access. Replaying the physical series requires local records and a matching stage. Absolute workspace paths in new documents are represented by the PowerShell variable `$Stage`. Links to measurements withheld from the export are identified as local files. The local manifest names original artifacts. The [public source inventory](SOURCE-SHA256SUMS) lists the hashes of files in the export, excluding its own entry. The two manifests serve different purposes. The public export normalizes line endings and trailing blank lines in new files. A generator represents whitespace inside a template with explicit escape sequences. Python syntax trees are compared before and after formatting. The original experiment records keep the local file hashes.
 

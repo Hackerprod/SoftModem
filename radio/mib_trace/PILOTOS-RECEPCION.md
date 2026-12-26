@@ -479,3 +479,14 @@ según la fase. La dispersión inicial subió 0,03030 entre observaciones
 a 5,76 s de distancia. El control 1/2 impidió abrir la serie. Se
 conserva la variante anterior. [Calidad](SEVEN_QUALITY.md),
 [trazabilidad](SEVEN_INTEGRITY.md) y [antecedentes](SEVEN_BASELINE.md).
+
+## ¿Cuándo cambia la calidad al inicio del mensaje?
+
+[LEAD](LEAD_RESULTS.md) detectó mayor dispersión durante el fallo en
+siete de ocho reinicios comparables de la ruta nominal. Antes del
+fallo la relación fue menos consistente. [EARLY](EARLY_RESULTS.md)
+utilizó en el ESP32-S3 la referencia de s4 para corregir la primera
+parte del mensaje. Los dos controles físicos quedaron vetados por
+cobertura insuficiente y por un error de temporización respectivamente.
+La serie principal quedó sin iniciar. El efecto sigue indeterminado.
+[Protocolo y criterios](EARLY_PROTOCOL.md).

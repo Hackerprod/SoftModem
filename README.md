@@ -4,7 +4,7 @@
 
 The receiver can decode LTE broadcast information on the board, including the MIB and SIB1. Our goal is a bidirectional data link using the ESP32-S3 and a SoftSIM. Sustained reception, operator registration and a server round trip over this radio remain open.
 
-[Progress report in Spanish](radio/mib_trace/PROGRESS-SEVEN.md) · [Experiment index](radio/mib_trace/PILOTOS-RECEPCION.md) · [Latest measurements](radio/mib_trace/SEVEN_QUALITY.md) · [Source inventory](SOURCE-SHA256SUMS)
+[Latest field report](radio/mib_trace/EARLY_RESULTS.md) ? [Earlier milestones](radio/mib_trace/PROGRESS-SEVEN.md) ? [Experiment index](radio/mib_trace/PILOTOS-RECEPCION.md) ? [Source inventory](SOURCE-SHA256SUMS)
 
 ## What changed
 
@@ -14,6 +14,8 @@ The receiver can decode LTE broadcast information on the board, including the MI
 | Does updating the channel help? | [Channel updates at symbols 4 and 8](radio/mib_trace/CONFIRM_RESULTS.md) improved reads from 116 to 156 of 176 pairs, winning in all eight restarts. | A pair counts once if either opportunity succeeds. |
 | Does reception last? | [Four 3.8-second runs](radio/mib_trace/CONFIRMHOLD_RESULTS.md) recovered 189 of 192 pairs. | Only 379 of 380 intervals met the 40 ms bound. Longer continuity remains unverified. |
 | What happened with a new pilot update at symbol 7? | [SEVEN](radio/mib_trace/SEVEN_RESULTS.md) had three gains and three regressions, with 62 successful reads out of 80 for each path. | Only one of two technical controls was usable. The main experiment stayed closed. |
+| Does distortion warn of an upcoming loss? | [LEAD](radio/mib_trace/LEAD_RESULTS.md) found higher early dispersion during failure in 7 of 8 comparable restarts using nominal timing, and one reading earlier in 5 of 8. | The earlier observation was an inconsistent predictor. |
+| Does using symbol 4 earlier help? | [EARLY](radio/mib_trace/EARLY_RESULTS.md) ran twice on the board. The first control covered 14 of 16 groups. The second flagged calibration timing errors. | Neither control qualified. The eight planned restarts were never started, so the effect is unknown. |
 
 ## Run the public checks
 
@@ -22,10 +24,10 @@ Use Python 3.13 in a fresh virtual environment. The tests below use in-memory fi
 ~~~shell
 python -m pip install pytest pyserial
 cd radio/mib_trace
-python -B -m pytest -q -p no:cacheprovider seven_metrics_test.py seven_reader_test.py --deselect=seven_reader_test.py::SevenReaderTests::test_history_revalidates_legacy_reservations_without_writing
+python -B -m pytest -q -p no:cacheprovider early_reader_test.py early_metrics_test.py lead_quality_test.py seven_metrics_test.py seven_reader_test.py --deselect=seven_reader_test.py::SevenReaderTests::test_history_revalidates_legacy_reservations_without_writing
 ~~~
 
-The public command covers 17 checks. All 18 checks, including the historical archive, ran locally. [The instrument record](radio/mib_trace/SEVEN_INTEGRITY.md) explains how to reproduce the checks when the original data and build inputs are available. Test code verifies the instrument. Only measurements collected on the physical board count as evidence of reception.
+The public command runs 35 checks. The additional local check requires the private measurement archive. [EARLY](radio/mib_trace/EARLY_RESULTS.md) records the test procedure, technical exclusions and limits of the evidence. Only measurements collected on the physical board count as evidence of reception.
 
 ## Where to start
 

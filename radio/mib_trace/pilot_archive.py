@@ -27,7 +27,8 @@ IMAGE_ALIASES = {'quality_check': 'quality', 'follow_repeat': 'follow', 'balance
                  'focalcheck': 'focal',
                  'buoycheck': 'buoy', 'buoy_a': 'buoy', 'buoy_b': 'buoy',
                  'prismcheck': 'prism', 'prism_a': 'prism', 'prism_b': 'prism',
-                 'sevencheck': 'seven'}
+                 'sevencheck': 'seven',
+                 'earlycheck': 'early'}
 GENERATORS = {'sfprobe': 'probe'}
 
 
