@@ -1,0 +1,13 @@
+# Secondary synchronization diagnostic, ESP32-S3
+
+## Predeclared comparison
+
+Start from chip_probe.c, the localized peak search, its nine broadcast decoder arms and all original decisions. Run two alternating six-reset batches. If fewer than two strict sessions result, run a third identical batch. Retain every failure. Report all 24 opportunities per selected session, actual frame gaps including skipped deadlines, separately by strict and provisional selection. A no-selection reset contributes to the acquisition denominator only.
+
+For each usable current primary peak, cross-classify the original best secondary score and separation from the next candidate, before integer rounding. The existing minimum is 0.4 and the best must be at least 1.8 times the runner-up. Count low only, margin only, both and neither. Separate missing captures, failed PSS eligibility, unavailable symbols, invalid energy or metrics, and incompatible identity, layout or subframe. No inference of absolute RF power from a normalized correlation. Record the expected hypothesis without cell identifiers, IQ, absolute time or private content.
+
+Diagnostic comparisons never feed the decoder. The normalization comparison uses identical peak, phase, CFO, layouts and search candidates, without another refinement. The permuted comparison is a negative control. The timing control changes only the location to the nominal grid, retaining phase and CFO. Compare paired recovery and loss of the expected hypothesis at unchanged thresholds. Check whether branch 7 (same measured peak) or branch 1 (nominal) produced a usable MIB, even when SSS failed. A valid MIB is supporting evidence only. Synthetic tests and deterministic controls do not establish real-world false-positive probabilities. No radio transmission, joining or subscriber functionality.
+
+## Factorial follow-up
+
+Use a fresh six resets. Repeat once if fewer than two strict acquisitions. Cross the measured and nominal positions with the locally refined frequency and the original synthesizer correction remainder. Keep phase, expected root, candidate set and eligibility unchanged. Score both original and normalized weights in all four combinations. Permit a new runner-up in each ranking. The permuted control applies only to the measured position and refined CFO. Record signed frequency difference, position difference and whether the runner-up differs from the winner in group, layout or frame half. Compare expected acceptances and score differences on shared valid observations. Report zero shifts, missing values, frame gaps and interaction. No decision feedback.

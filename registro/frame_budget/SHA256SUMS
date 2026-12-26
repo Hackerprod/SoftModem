@@ -1,0 +1,11 @@
+4a35630b72422332ac18286268673286b3af1049f57bad638307604aa2b4cd99  ./extraer.py
+04167e098083108f116f8e448d369f33243f59ff369e22200ec821f95a5115b8  ./initial.py
+e700da928a8d5ac7ed44b316f064ff65cba56a4ba49b467b16cbe64646360f50  ./schema_check.py
+b3a121ae42592a4d87d855c6ce2c4ee6a87b3ce323aed039fa21e0e04245e182  ./verificar.py
+2f55180e895f5f9950d8743d3dbf21ea64c6be1f8e6e00f2932b5f1f5d988dc8  ./initial.cmd
+4a7946ab6ea4c7dce97b074ab933cbdf5276d46c9138c9abf1b6c5a1c6fa40a8  ./probar.cmd
+e7254a85e2dea40eccdb5839dc7967ceab47e3527b0e4c16db977c51d9dc746d  ../placa_nas/main/fixture.h
+55d1e9e35e5fcfdae21994ad58eaf2a85c36e893e4950208c0c695dd60bf9563  ../../../NoModem/components/lte_ue/s3_lte_attach.c
+819d95f7e00186a30def9d8707aa3be7f0a7b5e3f99301fb63a67147b92d8d7d  ../../../NoModem/components/lte_ue/s3_lte_attach.h
+2eebb414789b1a9983589bbdb25485fe3281372e411bd5136999a394c481c4ce  ../../../NoModem/components/lte_ue/s3_lte_nas.c
+4f8b64256c31616ca11e3019d651ca89fcd7754a1e337b6106205ab7f0899ace  ../../../NoModem/components/lte_ue/s3_lte_dl.h

@@ -1,0 +1,11 @@
+# Protocolo de validacion pasiva
+
+Ocho intentos en orden ABBA BAAB. A corresponde a 2165000 kHz y B a 2165040 kHz. Cada intento solicita solo run lte_joint con seis rondas, semilla de -9100 ppb y segmento uno. Sin inicio de sesion ni transmision. Los errores consumen su posicion sin reintentos ni sustituciones. El protocolo JSON fija antes de abrir el puerto los comandos y huellas SHA-256 de los artefactos locales y herramientas de auditoria. Estas huellas no comprueban por si solas el contenido de la placa.
+
+Usar exclusivamente las ocho filas del manifiesto. Incluir errores tecnicos y barridos fallidos en el denominador de adquisicion. Clasificar la fuente como direct, chosen, rescued o none. Distinguir ausencia de evidencia de un barrido sin adquisicion. El seguimiento comienza en PAIR adquirido. Informar sesiones completas, activacion, cobertura, rivales, decodificacion por brazo y ventana final a los 60 segundos. La confirmacion PBCH por intento exige al menos una ventana estricta del brazo 0 en una sesion completa.
+
+Aplicar replay_recovery.replay con 800 ms, grid y joint activos. Excluir del analisis pareado los registros incompletos, LATE, DROP, errores o negativos. Cada exito estricto exige dos tramas distintas separadas al menos cuatro tramas, dec igual a crc igual a valid igual a dos, coherencia, confirmacion interbloque, parametros de celda validos y negativos y errores nulos.
+
+Los brazos 0 y 1 comparan reloj SF0 y SF5 con portadora inicial. Los brazos 2 y 3 repiten el contraste con la mediana de frecuencia. Principal por sesion es la media de estricto del brazo 1 menos estricto del brazo 0 en ventanas activas con ambas capturas cubiertas. Global es la media sin ponderar de esas medias por sesion evaluable. Mostrar denominadores. Sin ventanas elegibles no imputar cero. Como sensibilidad calcular la misma medida sobre todas las ventanas activas manteniendo el requisito de dos lecturas. Separar ventanas y capturas sin cobertura sin clasificarlas como empates. Desglosar ganancias, perdidas, ambos exitos y ambos fallos por ventana y captura.
+
+Por sesion aplicar holdover.observations y holdover.compare. Congelar SF0 al evento 15 y usar el modelo SF5 previo a cada punto. Separar los intervalos desde ese evento en menos de 10 segundos, de 10 a menos de 20 y 20 o mas. No incorporar historicos.

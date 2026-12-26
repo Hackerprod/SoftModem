@@ -1,0 +1,22 @@
+# Reproduce the public SIB1 transport measurements in a fresh staging tree.
+param([Parameter(Mandatory)][string]$Repo,[Parameter(Mandatory)][string]$Stage,[switch]$Eight)
+$ErrorActionPreference = "Stop"
+& "$PSScriptRoot/rebuild_full.ps1" -Repo $Repo -Stage $Stage -Variant full_hyper
+if ($LASTEXITCODE) { throw "Base receiver build failed" }
+$root = (Resolve-Path -LiteralPath $Stage).Path
+$scan = Join-Path $root "src/apps/cell_scan"
+if (!(Select-String -Quiet -Path "$scan/sdkconfig" -Pattern '^CONFIG_CELL_SCAN_RX_ONLY=y$')) {
+    throw "Expected RX-only staging build"
+}
+python -B "$PSScriptRoot/make_gap.py" "$scan/main/app_main.c" "$root/src/components/lte_phy/dl_rar.c"
+if ($LASTEXITCODE) { throw "Counter generation failed" }
+if ($Eight) {
+    python -B "$PSScriptRoot/make_gap8.py" "$scan/main/app_main.c" "$root/src/components/lte_phy/dl_rar.c"
+    if ($LASTEXITCODE) { throw "Extended measurement staging failed" }
+}
+Push-Location $scan
+try {
+    python "$env:IDF_PATH/tools/idf.py" build
+    if ($LASTEXITCODE) { throw "Receiver build failed" }
+    Get-FileHash build/cell_scan.bin
+} finally { Pop-Location }

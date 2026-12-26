@@ -1,0 +1,96 @@
+// Temporary MSVC wrapper. The original source is inserted only at build time.
+#define _USE_MATH_DEFINES
+#include <cmath>
+#include <complex>
+#include <cstdio>
+#include <io.h>
+#include <fcntl.h>
+#include <algorithm>
+using cplxf=std::complex<float>;
+#define crealf std::real
+#define cimagf std::imag
+#define conjf std::conj
+#define CMPLXF cplxf
+#define CONFIG_LTE_PHY_ANY_CELL 1
+#define ESP_SDR_DL_SUBFRAME_SAMPLES 15360
+#define ESP_SDR_DL_PCI 0
+#define __attribute__(x)
+// PREFIX
+static cplxf timebuf[4096],freq[4096];
+static int symbols;
+static void fft1024_fwd_sc16(int16_t*) {std::abort();}
+// Portable unnormalized radix-2 FFT. Snapshot before and after transform.
+static void fft1024_fwd(float* raw) {
+    auto x=reinterpret_cast<cplxf*>(raw);
+    std::copy_n(x,NFFT,timebuf+symbols*NFFT);
+    for(int i=1,j=0;i<NFFT;i++) {
+        int mask=NFFT/2;
+        while(j&mask) { j^=mask; mask/=2; }
+        j^=mask;
+        if(i<j) std::swap(x[i],x[j]);
+    }
+    for(int width=2;width<=NFFT;width*=2) {
+        for(int k=0;k<width/2;k++) {
+            double phase=-2*M_PI*k/width;
+            cplxf w((float)cos(phase),(float)sin(phase));
+            for(int i=k;i<NFFT;i+=width) {
+                auto a=x[i], b=w*x[i+width/2];
+                x[i]=a+b;
+                x[i+width/2]=a-b;
+            }
+        }
+    }
+    std::copy_n(x,NFFT,freq+symbols++*NFFT);
+}
+// FUNCTIONS
+static int count,coords[240],nh;
+static cplxf estimates[480];
+static cplxf lookup(const cplxf* x,int k) {
+    // Two sets of 100 pilot lookups precede data.
+    if(count>=200) coords[count-200]=1000*(symbols+6)+k;
+    ++count;
+    return grid_at(x,k);
+}
+static cplxf interp(const cplxf* h,int off,int k) {
+    cplxf value=crs_interp(h,off,k);
+    estimates[nh++]=value;
+    return value;
+}
+#define grid_at lookup
+#define crs_interp interp
+static int receive(uint32_t* words,int n) {
+    const int start=0;
+    const bool g_mib_fstd=false;
+    int kp[NCRS],off2=0,off3=0;
+    float sb[428],soft[480];
+    cplxf td[NFFT],hp0[NCRS],hp1[NCRS],hp2[NCRS]{},hp3[NCRS]{},ref[NCRS];
+    count=nh=symbols=0;
+// BODY
+    if(symbols!=4 || nh!=480 || count!=440) return 2;
+    fwrite(coords,sizeof coords,1,stdout);
+    fwrite(timebuf,sizeof timebuf,1,stdout);
+    fwrite(freq,sizeof freq,1,stdout);
+    fwrite(ref,sizeof ref,1,stdout);
+    fwrite(hp0,sizeof hp0,1,stdout);
+    fwrite(hp1,sizeof hp1,1,stdout);
+    for(int i=0;i<480;i+=2) {
+        auto mean=(estimates[i]+estimates[i+1])*0.5f;
+        fwrite(&mean,sizeof mean,1,stdout);
+    }
+    fwrite(soft,sizeof soft,1,stdout);
+    return 0;
+}
+int main() {
+    _setmode(_fileno(stdin),_O_BINARY);
+    _setmode(_fileno(stdout),_O_BINARY);
+    uint32_t w[13000];
+    int pci,hz;
+    while(fread(&pci,4,1,stdin)) {
+        if(!fread(&hz,4,1,stdin) || !fread(w,sizeof w,1,stdin)) return 1;
+        esp_sdr_dl_set_pci(pci);
+        esp_sdr_dl_set_cfo((float)hz);
+        if(receive(w,13000)) return 3;
+    }
+    return 0;
+}
+

@@ -1,0 +1,55 @@
+#include <complex>
+#include <cstdio>
+#include <algorithm>
+#include <io.h>
+#include <fcntl.h>
+using cplxf=std::complex<float>;
+#define crealf std::real
+#define cimagf std::imag
+#define conjf std::conj
+#define CMPLXF cplxf
+#define CONFIG_LTE_PHY_ANY_CELL 1
+#define NCRS 100
+#define NFFT 1024
+// HELPERS
+
+// Read-only tap on the original grid lookup, including the symbol index.
+static int positions[240], cursor, symbol;
+static cplxf tap(const cplxf* td, int k) {
+    if (cursor>=240) std::abort();
+    positions[cursor++]=symbol*1000+k;
+    return grid_at(td,k);
+}
+#define grid_at tap
+static void demod_symbol(const cplxf* words,int,int,int l,cplxf* td) {
+    symbol=l;
+    std::fill_n(td,NFFT,cplxf(37,-41));
+    std::copy_n(words+(l-7)*72,36,td+988);
+    std::copy_n(words+(l-7)*72+36,36,td+1);
+}
+static int equalize(int PCI,bool g_mib_fstd,const cplxf* hp,const cplxf* words,float* soft) {
+    int n=0,start=0,off0=PCI%6,off1=(PCI+3)%6,off2=off1,off3=off0;
+    cplxf td[NFFT],hp0[NCRS],hp1[NCRS],hp2[NCRS],hp3[NCRS];
+    std::fill_n(hp0,NCRS,hp[0]);
+    std::fill_n(hp1,NCRS,hp[1]);
+    std::fill_n(hp2,NCRS,hp[2]);
+    std::fill_n(hp3,NCRS,hp[3]);
+    demod_symbol(words,n,start,7,td);
+// EQUALIZER
+    return 0;
+}
+int main() {
+    static_assert(sizeof(int)==4 && sizeof(cplxf)==8 && sizeof(float)==4);
+    _setmode(_fileno(stdin),_O_BINARY);
+    _setmode(_fileno(stdout),_O_BINARY);
+    int hdr[2];
+    cplxf block[4+288];
+    float out[480];
+    while (fread(hdr,sizeof hdr,1,stdin)==1) {
+        if(fread(block,sizeof block,1,stdin)!=1) return 1;
+        cursor=0;
+        if(equalize(hdr[0],hdr[1]==4,block,block+4,out) || cursor!=240) return 2;
+        if(!fwrite(positions,sizeof positions,1,stdout) || !fwrite(out,sizeof out,1,stdout)) return 3;
+    }
+    return 0;
+}
