@@ -4,7 +4,7 @@
 
 The receiver can decode LTE broadcast information on the board, including the MIB and SIB1. Our goal is a bidirectional data link using the ESP32-S3 and a SoftSIM. Sustained reception, operator registration and a server round trip over this radio remain open.
 
-[Latest field report](radio/mib_trace/EARLY_RESULTS.md) ? [Earlier milestones](radio/mib_trace/PROGRESS-SEVEN.md) ? [Experiment index](radio/mib_trace/PILOTOS-RECEPCION.md) ? [Source inventory](SOURCE-SHA256SUMS)
+[Latest field report](radio/mib_trace/STEP_RESULTS.md) · [Earlier milestones](radio/mib_trace/PROGRESS-SEVEN.md) · [Experiment index](radio/mib_trace/PILOTOS-RECEPCION.md) · [Source inventory](SOURCE-SHA256SUMS)
 
 ## What changed
 
@@ -16,18 +16,19 @@ The receiver can decode LTE broadcast information on the board, including the MI
 | What happened with a new pilot update at symbol 7? | [SEVEN](radio/mib_trace/SEVEN_RESULTS.md) had three gains and three regressions, with 62 successful reads out of 80 for each path. | Only one of two technical controls was usable. The main experiment stayed closed. |
 | Does distortion warn of an upcoming loss? | [LEAD](radio/mib_trace/LEAD_RESULTS.md) found higher early dispersion during failure in 7 of 8 comparable restarts using nominal timing, and one reading earlier in 5 of 8. | The earlier observation was an inconsistent predictor. |
 | Does using symbol 4 earlier help? | [EARLY](radio/mib_trace/EARLY_RESULTS.md) ran twice on the board. The first control covered 14 of 16 groups. The second flagged calibration timing errors. | Neither control qualified. The eight planned restarts were never started, so the effect is unknown. |
+| Why did calibration flag a timing error? | [STEP](radio/mib_trace/STEP_RESULTS.md) found 26 intervals of 40 ms and two of 120 ms across four restarts. Both long intervals matched a skipped scheduling opportunity. | The cause of the delay remains open. A separate restart missed assignments despite correct timing. |
 
 ## Run the public checks
 
-Use Python 3.13 in a fresh virtual environment. The tests below use in-memory fixtures and do not access a serial port. The one explicitly deselected test checks reservations against the local measurement archive. It requires files intentionally excluded from this public repository.
+Use Python 3.13 in a fresh virtual environment. The tests below use in-memory fixtures and do not access a serial port. Two tests need the local archive of measurements and are excluded from this command.
 
 ~~~shell
 python -m pip install pytest pyserial
 cd radio/mib_trace
-python -B -m pytest -q -p no:cacheprovider early_reader_test.py early_metrics_test.py lead_quality_test.py seven_metrics_test.py seven_reader_test.py --deselect=seven_reader_test.py::SevenReaderTests::test_history_revalidates_legacy_reservations_without_writing
+python -B -m pytest -q -p no:cacheprovider step_host_test.py step_audit_test.py early_reader_test.py early_metrics_test.py lead_quality_test.py seven_metrics_test.py seven_reader_test.py --deselect=seven_reader_test.py::SevenReaderTests::test_history_revalidates_legacy_reservations_without_writing --deselect=step_audit_test.py::StepAuditTest::test_earlycheck_s1_is_read_from_disk_and_compared
 ~~~
 
-The public command runs 35 checks. The additional local check requires the private measurement archive. [EARLY](radio/mib_trace/EARLY_RESULTS.md) records the test procedure, technical exclusions and limits of the evidence. Only measurements collected on the physical board count as evidence of reception.
+The public command runs 41 checks. The [STEP report](radio/mib_trace/STEP_RESULTS.md) separates test fixtures from measurements on the board.
 
 ## Where to start
 
