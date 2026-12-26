@@ -50,13 +50,13 @@ def validate_quality(q, ph):
     require(0 <= rb < GRID_PRBS and 1 <= nr <= GRID_PRBS - rb and 1 <= cfi <= 3
             and 24 < k <= PAYLOAD_BITS and k % 8 == 0, 'invalid QUAL allocation')
     # SF5 has seven symbols per slot. CRS occupies four tones per PRB at
-    # symbols 4, 7 and 11. Symbols 5 and 6 also reserve the central six PRBs.
+    # symbols 1 (when CFI=1), 4, 7, 8 and 11 for four ports. Symbols 5 and 6 also reserve the central six PRBs.
     center = max(0, min(rb + nr, 28) - max(rb, 22))
-    max0 = 2 * (((7 - cfi) * 12 - 4) * nr - 2 * 12 * center)
-    max1 = 2 * (7 * 12 - 2 * 4) * nr
+    max0 = 2 * (((7 - cfi) * 12 - 4 - 4 * (cfi == 1)) * nr - 2 * 12 * center)
+    max1 = 2 * (7 * 12 - 3 * 4) * nr
     for key, limit in (('n0', max0), ('n1', max1)):
         require(0 <= q[key] <= limit and q[key] % 4 == 0
-                and (q['invalid'] or q[key] > 0), 'invalid QUAL bit count ' + key)
+                and (q['invalid'] or q[key] == limit > 0), 'invalid QUAL bit count ' + key)
 
 
 def validate(row, index):

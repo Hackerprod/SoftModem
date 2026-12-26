@@ -1,4 +1,12 @@
-# Research checkpoint — 2026-12-26 UTC
+# Research export through SEVEN
+
+This update adds the receive-only pilot and equalization studies through SEVEN. It includes the instrument sources, comparison reports, test code and experimental decisions. The earlier GPS integration and laboratory documents remain historical records. The latest verified receiver status is in [the progress report](radio/mib_trace/PROGRESS-SEVEN.md).
+
+The public checks run without device access. Replaying the physical series requires local records and a matching stage. Absolute workspace paths in new documents are represented by the PowerShell variable `$Stage`. Links to measurements withheld from the export are identified as local files. The local manifest names original artifacts. The [public source inventory](SOURCE-SHA256SUMS) lists the hashes of files in the export, excluding its own entry. The two manifests serve different purposes. The public export normalizes line endings and trailing blank lines in new files. A generator represents whitespace inside a template with explicit escape sequences. Python syntax trees are compared before and after formatting. The original experiment records keep the local file hashes.
+
+Retained notices and [AGPL](LICENSES/AGPL-3.0.txt) and [GPL](LICENSES/GPL-3.0.txt) texts accompany the sources. See the [receiver provenance](radio/mib_trace/FOCAL_INTEGRITY.md), [srsRAN reference review](radio/mib_trace/PRISM_REFERENCE.md) and [SEVEN instrument record](radio/mib_trace/SEVEN_INTEGRITY.md) for details.
+
+## Original export record
 
 This is a snapshot of the SoftModem research sources, test programs, build instructions, and written experimental results. The original working directory and device firmware were not changed.
 
